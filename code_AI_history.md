@@ -508,8 +508,7 @@
 
 ## AI AGENT BUILD: PA3 Iteration 2 JWT and authorization completion
 
-- Working-tree change (uncommitted); no Iteration 2 commit or tag move is included until the repository commit template
-  and explicit commit confirmation are applied.
+- Implementation commit: `f1368a8` (`AI AGENT BUILD: PA3 Iteration 2 JWT completion`), tag: `pa3-measured`.
 - Completed strict RS256/ES256 JWT verification, issuer/audience/exp/nbf validation, JKU-header rejection,
   roles/scope authority mapping, stateless sessions, project/artifact row-level authorization, and `@Valid` input
   boundaries. Wired the mock issuer and persistent issuer keys into Docker Compose.
