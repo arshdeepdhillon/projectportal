@@ -4,6 +4,7 @@ package com.bu.service.repositoryindexer.featureservice;
  * Agent Contribution Weight: [100%] Agent Generated / [0%] Human Refactored
  */
 
+import com.bu.config.FieldEncryption;
 import com.bu.repository.ArtifactRepository;
 import com.bu.repository.ProjectRepository;
 import com.bu.service.repositoryindexer.api.ArtifactApi.ArtifactResponse;
@@ -20,12 +21,11 @@ import com.bu.service.repositoryindexer.entity.Artifact;
 import com.bu.service.repositoryindexer.entity.ArtifactType;
 import com.bu.service.repositoryindexer.entity.ManuscriptFile;
 import com.bu.service.repositoryindexer.entity.Project;
-import com.bu.config.FieldEncryption;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -140,7 +140,7 @@ public class ArtifactService
         boolean replacing = currentFile != null;
         if ( replacing )
         {
-            currentFile.getFileContent().setContent( fieldEncryption.encrypt(content) );
+            currentFile.getFileContent().setContent( fieldEncryption.encrypt( content ) );
             currentFile.setSha256( hash );
             currentFile.setOriginalFilename( upload.getOriginalFilename() );
             currentFile.setMediaType( upload.getContentType() );
@@ -149,13 +149,13 @@ public class ArtifactService
         {
             ManuscriptFile manuscriptFile = new ManuscriptFile(
                     artifact,
-                    fieldEncryption.encrypt(content),
+                    fieldEncryption.encrypt( content ),
                     hash,
                     upload.getOriginalFilename(),
                     upload.getContentType()
             );
-            entityManager.persist(manuscriptFile);
-            artifact.setManuscriptFile(manuscriptFile);
+            entityManager.persist( manuscriptFile );
+            artifact.setManuscriptFile( manuscriptFile );
         }
         ManuscriptFile savedFile = artifact.getManuscriptFile();
         return new FileUploadResult(
@@ -169,7 +169,7 @@ public class ArtifactService
     {
         ManuscriptFile file = activeManuscript( projectId, artifactId ).getManuscriptFile();
         return new FileDownload(
-                fieldEncryption.decrypt(file.getFileContent().getContent()),
+                fieldEncryption.decrypt( file.getFileContent().getContent() ),
                 file.getOriginalFilename(),
                 file.getMediaType()
         );
@@ -201,9 +201,9 @@ public class ArtifactService
                 ManuscriptFile file = manuscript.getManuscriptFile();
                 if ( file != null )
                 {
-                    String safeName = safeArchiveName(file.getOriginalFilename());
+                    String safeName = safeArchiveName( file.getOriginalFilename() );
                     zip.putNextEntry( new ZipEntry( manuscript.getId() + "/" + safeName ) );
-                    zip.write( fieldEncryption.decrypt(file.getFileContent().getContent()) );
+                    zip.write( fieldEncryption.decrypt( file.getFileContent().getContent() ) );
                     zip.closeEntry();
                 }
             }
@@ -212,16 +212,16 @@ public class ArtifactService
         }
     }
 
-    private String safeArchiveName(String originalFilename) {
-        if (originalFilename == null || originalFilename.isBlank()) {
-            throw new IllegalArgumentException("A valid original filename is required");
+    private String safeArchiveName( String originalFilename ) {
+        if ( originalFilename == null || originalFilename.isBlank() ) {
+            throw new IllegalArgumentException( "A valid original filename is required" );
         }
-        String name = originalFilename.replace('\\', '/');
-        int slash = name.lastIndexOf('/');
-        name = slash >= 0 ? name.substring(slash + 1) : name;
-        name = name.replaceAll("[^A-Za-z0-9._-]", "_");
-        if (name.isBlank() || ".".equals(name) || "..".equals(name)) {
-            throw new IllegalArgumentException("Unsafe archive filename");
+        String name = originalFilename.replace( '\\', '/' );
+        int slash = name.lastIndexOf( '/' );
+        name = slash >= 0 ? name.substring( slash + 1 ) : name;
+        name = name.replaceAll( "[^A-Za-z0-9._-]", "_" );
+        if ( name.isBlank() || ".".equals( name ) || "..".equals( name ) ) {
+            throw new IllegalArgumentException( "Unsafe archive filename" );
         }
         return name;
     }

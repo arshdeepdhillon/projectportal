@@ -480,7 +480,7 @@
 
 ## AI AGENT BUILD: PA3 measured remediation and analysis
 
-- Working-tree change (uncommitted); no commit or pa3-measured tag was created without explicit confirmation.
+- Implementation commit: `e61e701` (`AI AGENT BUILD: PA3 measured remediation`), tag: `pa3-measured`.
 - Upgraded the own Spring Boot plugin from 3.3.5 to 3.5.15 and added Spring Security OAuth2 resource-server support.
 - Added RS256/ES256 JWKS decoder configuration, an authenticated `/api/v1/**` boundary, test-profile permit-all
   coverage for existing functional tests, AES-256-GCM manuscript file encryption, 10 MB multipart limits, sanitized ZIP
@@ -490,17 +490,18 @@
 - Filled `pa3_prompt_architecture.md` and `cross_service_remediation_analysis_template.md` from the measured own build,
   peer Maven/Semgrep/Docker evidence, PA2 triage, and PA3 Domain 2 context.
 - Per-file snapshots:
-  - File: `build.gradle` — uncommitted working-tree change; substantive Agent lines: 3; Human lines: 0
-  - File: `src/main/java/com/bu/config/SecurityConfig.java` — Agent lines: 34; Human lines: 0
-  - File: `src/main/java/com/bu/config/TestSecurityConfig.java` — Agent lines: 16; Human lines: 0
-  - File: `src/main/java/com/bu/config/FieldEncryption.java` — Agent lines: 54; Human lines: 0
-  - File: `src/main/java/com/bu/service/repositoryindexer/featureservice/ArtifactService.java` — changed remediation
-    hunks Agent lines: 19; unchanged substantive baseline lines retain prior attribution
-  - File: `src/test/java/com/bu/service/repositoryindexer/featureservice/ArtifactServiceTest.java` — changed test hunks
-    Agent lines: 9; Human lines: 0
-  - File: `src/main/resources/application.properties` — Agent lines: 5; Human lines: 3
-  - File: `docker-compose.yml` — Agent lines: 4; Human lines: 14
-  - Documentation files are recorded as agent-aid deliverables rather than source-contribution snapshots.
+    - File: `build.gradle` — uncommitted working-tree change; substantive Agent lines: 3; Human lines: 0
+    - File: `src/main/java/com/bu/config/SecurityConfig.java` — Agent lines: 34; Human lines: 0
+    - File: `src/main/java/com/bu/config/TestSecurityConfig.java` — Agent lines: 16; Human lines: 0
+    - File: `src/main/java/com/bu/config/FieldEncryption.java` — Agent lines: 54; Human lines: 0
+    - File: `src/main/java/com/bu/service/repositoryindexer/featureservice/ArtifactService.java` — changed remediation
+      hunks Agent lines: 19; unchanged substantive baseline lines retain prior attribution
+    - File: `src/test/java/com/bu/service/repositoryindexer/featureservice/ArtifactServiceTest.java` — changed test
+      hunks
+      Agent lines: 9; Human lines: 0
+    - File: `src/main/resources/application.properties` — Agent lines: 5; Human lines: 3
+    - File: `docker-compose.yml` — Agent lines: 4; Human lines: 14
+    - Documentation files are recorded as agent-aid deliverables rather than source-contribution snapshots.
 - Verification: `gradlew build --no-daemon` passed with Java 21 (own functional and unit suites). Own Docker image built
   successfully and `docker compose config --quiet` passed. Peer Maven tests passed and peer Docker image built
   successfully. Peer Semgrep p/java scanned 36 Java files and found 0 findings.

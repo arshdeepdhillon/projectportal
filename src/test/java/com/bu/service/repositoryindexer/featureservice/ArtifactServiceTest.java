@@ -4,6 +4,7 @@ package com.bu.service.repositoryindexer.featureservice;
  * Agent Contribution Weight: [100%] Agent Generated / [0%] Human Refactored
  */
 
+import com.bu.config.FieldEncryption;
 import com.bu.repository.ArtifactRepository;
 import com.bu.repository.ProjectRepository;
 import com.bu.service.repositoryindexer.entity.Artifact;
@@ -11,16 +12,14 @@ import com.bu.service.repositoryindexer.entity.ArtifactType;
 import com.bu.service.repositoryindexer.entity.ManuscriptFile;
 import com.bu.service.repositoryindexer.entity.Project;
 import com.bu.service.repositoryindexer.featureservice.ArtifactService.FileUploadResult;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import com.bu.config.FieldEncryption;
-import jakarta.persistence.EntityManager;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.util.ReflectionTestUtils;
-import static org.mockito.Mockito.lenient;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
@@ -28,6 +27,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -52,9 +52,9 @@ class ArtifactServiceTest
     void setUp()
     {
         service = new ArtifactService( projects, artifacts, fieldEncryption );
-        ReflectionTestUtils.setField(service, "entityManager", entityManager);
-        lenient().when(fieldEncryption.encrypt(any(byte[].class))).thenAnswer(invocation -> invocation.getArgument(0));
-        lenient().when(fieldEncryption.decrypt(any(byte[].class))).thenAnswer(invocation -> invocation.getArgument(0));
+        ReflectionTestUtils.setField( service, "entityManager", entityManager );
+        lenient().when( fieldEncryption.encrypt( any( byte[].class ) ) ).thenAnswer( invocation -> invocation.getArgument( 0 ) );
+        lenient().when( fieldEncryption.decrypt( any( byte[].class ) ) ).thenAnswer( invocation -> invocation.getArgument( 0 ) );
     }
 
     @Test

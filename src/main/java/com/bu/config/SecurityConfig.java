@@ -20,18 +20,18 @@ import org.springframework.beans.factory.annotation.Value;
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.csrf(csrf -> csrf.disable())
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/actuator/health", "/api/v1/labs", "/api/v1/departments", "/api/v1/courses").permitAll()
-                .requestMatchers("/api/v1/**").authenticated()
-                .anyRequest().denyAll())
-            .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()));
+    SecurityFilterChain securityFilterChain( HttpSecurity http ) throws Exception {
+        http.csrf( csrf -> csrf.disable() )
+                .authorizeHttpRequests( auth -> auth
+                        .requestMatchers( "/actuator/health", "/api/v1/labs", "/api/v1/departments", "/api/v1/courses" ).permitAll()
+                        .requestMatchers( "/api/v1/**" ).authenticated()
+                        .anyRequest().denyAll() )
+                .oauth2ResourceServer( oauth -> oauth.jwt( Customizer.withDefaults() ) );
         return http.build();
     }
 
     @Bean
-    JwtDecoder jwtDecoder(@Value("${spring.security.oauth2.resourceserver.jwt.jwk-set-uri}") String jwkSetUri) {
-        return NimbusJwtDecoder.withJwkSetUri(jwkSetUri).build();
+    JwtDecoder jwtDecoder( @Value("${spring.security.oauth2.resourceserver.jwt.jwk-set-uri}") String jwkSetUri ) {
+        return NimbusJwtDecoder.withJwkSetUri( jwkSetUri ).build();
     }
 }

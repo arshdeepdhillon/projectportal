@@ -13,9 +13,9 @@ import org.springframework.security.web.SecurityFilterChain;
 @Profile("test")
 public class TestSecurityConfig {
     @Bean
-    SecurityFilterChain testSecurityFilterChain(HttpSecurity http) throws Exception {
-        http.csrf(csrf -> csrf.disable())
-            .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
+    SecurityFilterChain testSecurityFilterChain( HttpSecurity http ) throws Exception {
+        http.csrf( csrf -> csrf.disable() )
+                .authorizeHttpRequests( auth -> auth.anyRequest().permitAll() );
         return http.build();
     }
 }
