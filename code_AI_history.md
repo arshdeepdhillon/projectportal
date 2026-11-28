@@ -480,7 +480,7 @@
 
 ## AI AGENT BUILD: PA3 measured remediation and analysis
 
-- Implementation commit: `e61e701` (`AI AGENT BUILD: PA3 measured remediation`), tag: `pa3-measured`.
+- Implementation commit: `442c41b080e9e83d99a90292c86dd16a98ddfd97` (`AI AGENT BUILD: PA3 measured remediation`), tag: `pa3-measured`.
 - Upgraded the own Spring Boot plugin from 3.3.5 to 3.5.15 and added Spring Security OAuth2 resource-server support.
 - Added RS256/ES256 JWKS decoder configuration, an authenticated `/api/v1/**` boundary, test-profile permit-all
   coverage for existing functional tests, AES-256-GCM manuscript file encryption, 10 MB multipart limits, sanitized ZIP
