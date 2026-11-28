@@ -4,6 +4,7 @@ package com.bu.service.repositoryindexer.featureservice;
  * Agent Contribution Weight: [100%] Agent Generated / [0%] Human Refactored
  */
 
+import com.bu.config.FieldEncryption;
 import com.bu.repository.ArtifactRepository;
 import com.bu.repository.ProjectRepository;
 import com.bu.service.repositoryindexer.entity.Artifact;
@@ -11,12 +12,14 @@ import com.bu.service.repositoryindexer.entity.ArtifactType;
 import com.bu.service.repositoryindexer.entity.ManuscriptFile;
 import com.bu.service.repositoryindexer.entity.Project;
 import com.bu.service.repositoryindexer.featureservice.ArtifactService.FileUploadResult;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
@@ -24,6 +27,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -36,12 +40,21 @@ class ArtifactServiceTest
     @Mock
     private ArtifactRepository artifacts;
 
+    @Mock
+    private FieldEncryption fieldEncryption;
+
+    @Mock
+    private EntityManager entityManager;
+
     private ArtifactService service;
 
     @BeforeEach
     void setUp()
     {
-        service = new ArtifactService( projects, artifacts );
+        service = new ArtifactService( projects, artifacts, fieldEncryption );
+        ReflectionTestUtils.setField( service, "entityManager", entityManager );
+        lenient().when( fieldEncryption.encrypt( any( byte[].class ) ) ).thenAnswer( invocation -> invocation.getArgument( 0 ) );
+        lenient().when( fieldEncryption.decrypt( any( byte[].class ) ) ).thenAnswer( invocation -> invocation.getArgument( 0 ) );
     }
 
     @Test
@@ -67,7 +80,6 @@ class ArtifactServiceTest
                 .isEqualTo( "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9" );
         assertThat( manuscript.getManuscriptFile().getFileContent().getContent() )
                 .isEqualTo( "hello world".getBytes( StandardCharsets.UTF_8 ) );
-        verify( artifacts ).save( manuscript );
     }
 
     @Test
@@ -99,7 +111,6 @@ class ArtifactServiceTest
         assertThat( result.file().sha256() )
                 .isEqualTo( "1e4de31f94535968f4e4ca8fd577a4598e984bc5c89dae095924e944c121c7a3" );
         assertThat( manuscript.getManuscriptFile().getFileContent().getContent() ).isEqualTo( replacement );
-        verify( artifacts ).save( manuscript );
     }
 
     @Test
@@ -124,7 +135,6 @@ class ArtifactServiceTest
                 ArtifactType.MANUSCRIPTS,
                 0
         ) ).thenReturn( Optional.of( manuscript ) );
-        when( artifacts.save( any( Artifact.class ) ) ).thenAnswer( invocation -> invocation.getArgument( 0 ) );
 
         service.deleteFile( projectId, artifactId );
 
@@ -150,6 +160,5 @@ class ArtifactServiceTest
                 ArtifactType.MANUSCRIPTS,
                 0
         ) ).thenReturn( Optional.of( manuscript ) );
-        when( artifacts.save( any( Artifact.class ) ) ).thenAnswer( invocation -> invocation.getArgument( 0 ) );
     }
 }

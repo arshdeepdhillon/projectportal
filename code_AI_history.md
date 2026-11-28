@@ -477,3 +477,53 @@
   apart from provenance headers, though the A2 run did not scan the later-added snapshot directory. The header-only
   source changes were not followed by a new build/test run; existing Docker build and test evidence for
   `functional-codebase/` is recorded in the preceding entry.
+
+## AI AGENT BUILD: PA3 measured remediation and analysis
+
+- Implementation commit: `442c41b080e9e83d99a90292c86dd16a98ddfd97` (`AI AGENT BUILD: PA3 measured remediation`), tag: `pa3-measured`.
+- Upgraded the own Spring Boot plugin from 3.3.5 to 3.5.15 and added Spring Security OAuth2 resource-server support.
+- Added RS256/ES256 JWKS decoder configuration, an authenticated `/api/v1/**` boundary, test-profile permit-all
+  coverage for existing functional tests, AES-256-GCM manuscript file encryption, 10 MB multipart limits, sanitized ZIP
+  entry names, required database/environment secrets, and a persistence fix for new manuscript file rows under the
+  upgraded Hibernate release.
+- Added AI-provenance headers to new security classes and preserved the provenance header on modified source files.
+- Filled `pa3_prompt_architecture.md` and `cross_service_remediation_analysis_template.md` from the measured own build,
+  peer Maven/Semgrep/Docker evidence, PA2 triage, and PA3 Domain 2 context.
+- Per-file snapshots:
+    - File: `build.gradle` — uncommitted working-tree change; substantive Agent lines: 3; Human lines: 0
+    - File: `src/main/java/com/bu/config/SecurityConfig.java` — Agent lines: 34; Human lines: 0
+    - File: `src/main/java/com/bu/config/TestSecurityConfig.java` — Agent lines: 16; Human lines: 0
+    - File: `src/main/java/com/bu/config/FieldEncryption.java` — Agent lines: 54; Human lines: 0
+    - File: `src/main/java/com/bu/service/repositoryindexer/featureservice/ArtifactService.java` — changed remediation
+      hunks Agent lines: 19; unchanged substantive baseline lines retain prior attribution
+    - File: `src/test/java/com/bu/service/repositoryindexer/featureservice/ArtifactServiceTest.java` — changed test
+      hunks
+      Agent lines: 9; Human lines: 0
+    - File: `src/main/resources/application.properties` — Agent lines: 5; Human lines: 3
+    - File: `docker-compose.yml` — Agent lines: 4; Human lines: 14
+    - Documentation files are recorded as agent-aid deliverables rather than source-contribution snapshots.
+- Verification: `gradlew build --no-daemon` passed with Java 21 (own functional and unit suites). Own Docker image built
+  successfully and `docker compose config --quiet` passed. Peer Maven tests passed and peer Docker image built
+  successfully. Peer Semgrep p/java scanned 36 Java files and found 0 findings.
+
+## AI AGENT BUILD: PA3 Iteration 2 JWT and authorization completion
+
+- Implementation commit: `f1368a8` (`AI AGENT BUILD: PA3 Iteration 2 JWT completion`), tag: `pa3-measured`.
+- Completed strict RS256/ES256 JWT verification, issuer/audience/exp/nbf validation, JKU-header rejection,
+  roles/scope authority mapping, stateless sessions, project/artifact row-level authorization, and `@Valid` input
+  boundaries. Wired the mock issuer and persistent issuer keys into Docker Compose.
+- Added `SecurityIntegrationTest` with a local JWKS server and coverage for valid/array audience, valid-other-user
+  404 denial, expired, missing-exp, wrong issuer/audience, algorithm, signature, tampered, unknown-key,
+  JKU, and malformed negative token categories.
+- Per-file Agent/Human snapshots for substantive source hunks:
+  - `src/main/java/com/bu/config/SecurityConfig.java`: Agent lines: 88; Human lines: 0
+  - `src/main/java/com/bu/config/FieldEncryption.java`: header-only standardized update; substantive Agent lines retain
+    the prior snapshot
+  - `src/main/java/com/bu/service/repositoryindexer/featureservice/ProjectService.java`: Agent lines: 49; Human lines: 0
+  - `src/main/java/com/bu/service/repositoryindexer/controller/ProjectController.java`: Agent lines: 13; Human lines: 0
+  - `src/main/java/com/bu/service/repositoryindexer/controller/ArtifactController.java`: Agent lines: 38; Human lines: 0
+  - `src/main/java/com/bu/service/repositoryindexer/api/ProjectApi.java`: Agent lines: 7; Human lines: 0
+  - `src/main/java/com/bu/service/repositoryindexer/api/ArtifactApi.java`: Agent lines: 16; Human lines: 0
+  - `src/test/java/com/bu/config/SecurityIntegrationTest.java`: Agent lines: 257; Human lines: 0
+- Verification: `./gradlew clean build check --no-daemon` passed; Docker Compose config passed; Docker image build
+  passed; real-security integration tests passed for valid and negative token categories.

@@ -1,8 +1,5 @@
+// --- AI Contribution Weight: [ 100% ] AI Generated / [ 0% ] Human Refactored ---
 package com.bu.service.repositoryindexer.featureservice;
-
-/*
- * Agent Contribution Weight: [100%] Agent Generated / [0%] Human Refactored
- */
 
 import com.bu.repository.AcademicUnitRepository;
 import com.bu.repository.ProjectRepository;
@@ -17,6 +14,9 @@ import com.bu.service.repositoryindexer.entity.Project;
 import com.bu.service.repositoryindexer.entity.ProjectMember;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,6 +45,18 @@ public class ProjectService
         long now = System.currentTimeMillis();
         Project project = new Project( request.title(), request.description(), now );
         replaceAssociations( project, request );
+        return toResponse( projects.save( project ) );
+    }
+
+    public ProjectResponse create( ProjectRequest request, Jwt jwt )
+    {
+        Project project = new Project( request.title(), request.description(), System.currentTimeMillis() );
+        replaceAssociations( project, request );
+        if ( jwt != null )
+        {
+            project.getMembers().removeIf( member -> Objects.equals( member.getMemberId(), jwt.getSubject() ) );
+            project.getMembers().add( new ProjectMember( project, jwt.getSubject(), "student" ) );
+        }
         return toResponse( projects.save( project ) );
     }
 
@@ -93,6 +105,14 @@ public class ProjectService
         return toResponse( projects.save( project ) );
     }
 
+    public ProjectResponse update( UUID id, ProjectRequest request, Jwt jwt )
+    {
+        Project project = projects.findByIdAndDeleted( id, ACTIVE ).orElseThrow(
+                () -> new ResponseStatusException( HttpStatus.NOT_FOUND ) );
+        authorizeMutation( project, jwt );
+        return update( id, request );
+    }
+
     public void softDelete( UUID id )
     {
         Project project = projects.findByIdAndDeleted( id, ACTIVE ).orElseThrow();
@@ -101,11 +121,91 @@ public class ProjectService
         projects.save( project );
     }
 
+    public void softDelete( UUID id, Jwt jwt )
+    {
+        Project project = projects.findByIdAndDeleted( id, ACTIVE ).orElseThrow(
+                () -> new ResponseStatusException( HttpStatus.NOT_FOUND ) );
+        authorizeMutation( project, jwt );
+        softDelete( id );
+    }
+
     public int purgeDeleted()
     {
         List<Project> deletedProjects = projects.findAllByDeleted( DELETED );
         projects.deleteAll( deletedProjects );
         return deletedProjects.size();
+    }
+
+    public int purgeDeleted( Jwt jwt )
+    {
+        if ( jwt == null )
+        {
+            return purgeDeleted();
+        }
+        if ( !hasRole( jwt, "admin" ) )
+        {
+            throw new ResponseStatusException( HttpStatus.FORBIDDEN );
+        }
+        return purgeDeleted();
+    }
+
+    public void authorizeMutation( Project project, Jwt jwt )
+    {
+        if ( jwt == null )
+        {
+            return;
+        }
+        if ( hasRole( jwt, "admin" ) )
+        {
+            return;
+        }
+        boolean member = project.getMembers().stream()
+                .anyMatch( item -> Objects.equals( item.getMemberId(), jwt.getSubject() ) );
+        if ( !member )
+        {
+            throw new ResponseStatusException( HttpStatus.NOT_FOUND );
+        }
+    }
+
+    public void authorizeArtifactMutation( UUID projectId, Jwt jwt )
+    {
+        Project project = projects.findByIdAndDeleted( projectId, ACTIVE ).orElseThrow(
+                () -> new ResponseStatusException( HttpStatus.NOT_FOUND ) );
+        authorizeMutation( project, jwt );
+    }
+
+    public void authorizeDownload( UUID projectId, Jwt jwt )
+    {
+        Project project = projects.findByIdAndDeleted( projectId, ACTIVE ).orElseThrow(
+                () -> new ResponseStatusException( HttpStatus.NOT_FOUND ) );
+        if ( jwt == null )
+        {
+            return;
+        }
+        if ( hasRole( jwt, "admin" ) )
+        {
+            return;
+        }
+        boolean member = project.getMembers().stream()
+                .anyMatch( item -> Objects.equals( item.getMemberId(), jwt.getSubject() ) );
+        boolean associatedFaculty = hasRole( jwt, "faculty_instructor" )
+                && project.getAcademicUnits().stream()
+                        .anyMatch( unit -> unit.getType() == AcademicUnit.Type.COURSE
+                                || unit.getType() == AcademicUnit.Type.LAB );
+        if ( !member && !associatedFaculty )
+        {
+            throw new ResponseStatusException( HttpStatus.NOT_FOUND );
+        }
+    }
+
+    private boolean hasRole( Jwt jwt, String role )
+    {
+        if ( jwt == null )
+        {
+            return false;
+        }
+        List<String> roles = jwt.getClaimAsStringList( "roles" );
+        return roles != null && roles.stream().anyMatch( item -> item.equalsIgnoreCase( role ) );
     }
 
     private void replaceAssociations( Project project, ProjectRequest request )

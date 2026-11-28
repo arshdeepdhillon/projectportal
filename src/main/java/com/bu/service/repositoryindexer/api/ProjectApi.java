@@ -1,11 +1,11 @@
+// --- AI Contribution Weight: [ 100% ] AI Generated / [ 0% ] Human Refactored ---
 package com.bu.service.repositoryindexer.api;
-
-/*
- * Agent Contribution Weight: [100%] Agent Generated / [0%] Human Refactored
- */
 
 import java.util.List;
 import java.util.UUID;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 public final class ProjectApi
 {
@@ -13,7 +13,9 @@ public final class ProjectApi
     {
     }
 
-    public record MemberRequest( String memberId, String role )
+    public record MemberRequest(
+            @NotBlank @Size(max = 255) String memberId,
+            @NotBlank @Size(max = 255) String role )
     {
     }
 
@@ -22,9 +24,9 @@ public final class ProjectApi
     }
 
     public record ProjectRequest(
-            String title,
-            String description,
-            List<MemberRequest> members,
+            @NotBlank @Size(max = 255) String title,
+            @Size(max = 5000) String description,
+            @Valid @Size(max = 100) List<MemberRequest> members,
             List<UUID> labIds,
             List<UUID> departmentIds,
             List<UUID> courseIds
