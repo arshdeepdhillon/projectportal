@@ -988,3 +988,18 @@ containsers*
 
 *User prompt: what are you doing in the test methods. They don't follow industry standard where each test method focues
 on a single (generally) logic/flow. And unit test methods should focue on specific logic of method.*
+
+### Prompt 11 **PA3 Prompt Architecture and Cross-Service Template**
+
+*User prompt: Added pa3_prompt_architecture.md cross_service_remediation_analysis_template.md. Read
+pa3_prompt_architecture.md to understand what is required for this a3 release. Strictly follow it. And fill in the
+sections which are left. Do not remove any sections in those two md files.*
+
+### Prompt 12 **PA3 Peer Branch and Commit Request**
+
+*User prompt: Added pa3_prompt_architecture.md cross_service_remediation_analysis_template.md. Read
+pa3_prompt_architecture.md to understand what is required for this a3 release. Strictly follow it. And fill in the
+sections which are left. Do not remove any sections in those two md files. Peer project (Domain 2) is checked out at
+S:\Arsh\Projects\resource-allocation-helpdesk-hub-pa3-azmeerhussain-peer and it is on pa3-peer branch already. I have
+already added mock-token-issuer; read its readme.md to understand how to use it. Use the commit template to commit the
+changes you see fit.*

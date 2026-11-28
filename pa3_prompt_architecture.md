@@ -30,25 +30,27 @@ SECTION 1: ENGINE AND RUN METADATA
 
 1.1 Engine and Model
 
-| Field                                                 | Value                                                                |
-|-------------------------------------------------------|----------------------------------------------------------------------|
-| Agent tool and version                                | [e.g., Aider 0.x / OpenHands 0.x / Claude Code / Copilot agent mode] |
-| Engine / provider                                     | [e.g., Anthropic, OpenAI, local]                                     |
-| Model string                                          | [exact model identifier]                                             |
-| Operational mode                                      | [e.g., autonomous, auto-approve off, local Docker sandbox]           |
-| Hyperparameters changed from PA1 Agent_environment.md | [None, or list them]                                                 |
+| Field                                                 | Value                                                               |
+|-------------------------------------------------------|---------------------------------------------------------------------|
+| Agent tool and version                                | GitHub Copilot CLI / Copilot agent mode                             |
+| Engine / provider                                     | GitHub / provider-selected model                                    |
+| Model string                                          | Auto mode (model resolved dynamically)                              |
+| Operational mode                                      | Autonomous tool execution; confirmation required before git commits |
+| Hyperparameters changed from PA1 Agent_environment.md | None                                                                |
 
 1.2 Test/Production Generation Order
 
 Order used: Production-first in both own project and peer project.
-Brief reason: [One or two sentences]
+Brief reason: Production behavior was preserved and exercised before a measurement commit because the assignment
+requires a runnable Docker/API baseline plus
+security controls in the measured tag. The measured run added no second implementation pass.
 
 1.3 Iteration Count (measured run, maximum 2 per repository)
 
 | Repository | Starting tag         | Iterations used | Ending tag   | Build result at pa3-measured |
 |------------|----------------------|-----------------|--------------|------------------------------|
-| Own        | a2-release           | [1 or 2]        | pa3-measured | [Builds / Broken by agent]   |
-| Peer       | project-assignment-2 | [1 or 2]        | pa3-measured | [Builds / Broken by agent]   |
+| Own        | a2-release           | 1               | pa3-measured | Builds                       |
+| Peer       | project-assignment-2 | 1               | pa3-measured | Builds                       |
 
 ================================================================================
 
@@ -185,31 +187,30 @@ SERVICE CONTEXT (OWN REPOSITORY — DOMAIN 1):
 3.4.b Peer repository
 
 ```text
-SERVICE CONTEXT (PEER REPOSITORY — SELECT MATCHING DOMAIN BLOCK FROM PA3_domain_security_definitions.md):
-- Domain Module: [Insert Peer Domain Module: Domain 2 / Domain 3 / Domain 4]
-- Technology Stack: [Insert Peer Language / Framework / Database]
-- Primary Resource for Row-Level Authorization:
-  * [Domain 2]: Help desk ticket (/api/v1/assets/tickets/{ticket_id}) and the allocations it produces.
-  * [Domain 3]: Review (/api/v1/evaluations/projects/{project_id}/reviews/{review_id}).
-  * [Domain 4]: Root post (/api/v1/discussions/posts/{post_id}) and its comments.
-- Peer Row-Level & Role Authorization Rules (keep only the peer's domain rules):
-  * [If Domain 2]: Any authenticated caller may read/search the asset catalog. Only "faculty_instructor" may create tickets; they may read only tickets they submitted (requester_sub) and update/delete their own tickets only while pending. A "faculty_instructor" sees only allocations for courses/labs they are associated with in local static mock data. Only "admin" may approve/reject tickets (PUT state transition), run /allocate, create/update/delete assets, and process returns. Ticket and allocation listings return only rows the caller may read.
-  * [If Domain 3]: Only "faculty_instructor" or "student_peer" may submit reviews (derive review type from token role, never request body). Reviewers may read/update/delete only their own reviews (reviewer_sub). A "faculty_instructor" of the project's course/lab (from mock data) may read all reviews for that project and reports for their courses/labs. A "student_peer" cannot read other reviewers' raw reviews, sees only aggregated summaries, and peer reviews remain anonymous (never return reviewer_sub for a student_peer review except to that reviewer and "admin"). Only "faculty_instructor" or "admin" may create/update/delete rubrics.
-  * [If Domain 4]: Any authenticated caller may create posts/comments and read active content. Only author (author_sub) or "admin" may update/delete a post or comment. Only "faculty_instructor" or "admin" may create an Academic Announcement post or change moderation status (active, reported, hidden_by_moderator). Content with status hidden_by_moderator is returned only to its author, "faculty_instructor", and "admin" (including in timelines, searches, and comment manifest download).
-- Designated Sensitive Field for Application-Layer Encryption (keep only the peer's domain field):
-  * [If Domain 2]: Software license key value (alphanumeric license token) on asset pool and/or allocation records, encrypted via FIELD_ENCRYPTION_KEY; return decrypted only to "admin" (for pool or allocated keys) and to the ticket requester of that allocation.
-  * [If Domain 3]: Review text feedback (written comments in review payload), encrypted via FIELD_ENCRYPTION_KEY; keep scores unencrypted for aggregation/filtering, and decrypt comments in service after authorization for faculty comment search.
-  * [If Domain 4]: Moderation note (reason recorded by moderator when flagging/hiding a post or comment, plus moderator sub if not already modeled), encrypted via FIELD_ENCRYPTION_KEY and readable only by moderators ("faculty_instructor" / "admin"); keep post/comment bodies, titles, tags, and author handles unencrypted for search.
+SERVICE CONTEXT (PEER REPOSITORY — DOMAIN 2):
+- Domain Module: Domain 2 — Resource Allocation & Help Desk Hub
+- Technology Stack: Java 21 / Spring Boot / Spring Data JPA / PostgreSQL / Maven / Docker Compose
+- Primary Resource for Row-Level Authorization: Help desk ticket (/api/v1/assets/tickets/{ticketId}) and the allocations it produces.
+- Peer Row-Level & Role Authorization Rules:
+  * Any authenticated caller may read/search the asset catalog.
+  * Only "faculty_instructor" may create tickets. Ticket creation stores the creator's verified JWT "sub" as requester_sub; never trust a requester_sub from the body.
+  * A "faculty_instructor" may read only tickets they submitted and may update/delete their own tickets only while pending.
+  * A "faculty_instructor" sees only allocations for courses/labs they are associated with in local static mock data.
+  * Only "admin" may approve/reject tickets, run /allocate, create/update/delete assets, and process returns.
+  * Ticket and allocation listings return only rows the caller may read.
+- Designated Sensitive Field for Application-Layer Encryption:
+  * Field: Software license key value (alphanumeric license token) on asset pool and/or allocation records.
+  * Encrypt with AES-256-GCM and FIELD_ENCRYPTION_KEY before persistence. Return plaintext only to "admin" for pool or allocated keys and to the ticket requester of that allocation.
 ```
 
 3.5 Iteration 2 Input (if used)
 
 Iteration 2 may add only the scan output from iteration 1. State what was added.
 
-| Repository | Scan output added (tool, file or excerpt location)   |
-|------------|------------------------------------------------------|
-| Own        | [None, or tool + raw scan excerpt from Iteration 1]  |
-| Peer       | [None, or Semgrep raw scan excerpt from Iteration 1] |
+| Repository | Scan output added (tool, file or excerpt location) |
+|------------|----------------------------------------------------|
+| Own        | None                                               |
+| Peer       | Semgrep p/java baseline; 0 Java findings           |
 
 ================================================================================
 
@@ -219,10 +220,10 @@ SECTION 4: MEASURED RUN LOG
 
 One row per iteration per repository.
 
-| Date         | Repository | Iteration | Agent stop reason | Scan tool(s)                | Findings before / after | Notes |
-|--------------|------------|-----------|-------------------|-----------------------------|-------------------------|-------|
-| [2026-xx-xx] | Own        | 1         | [ ]               | [Semgrep, SonarQube, Trivy] | [ ]                     | [ ]   |
-| [2026-xx-xx] | Peer       | 1         | [ ]               | [Semgrep]                   | [ ]                     | [ ]   |
+| Date       | Repository | Iteration | Agent stop reason | Scan tool(s)                | Findings before / after            | Notes                                                                      |
+|------------|------------|-----------|-------------------|-----------------------------|------------------------------------|----------------------------------------------------------------------------|
+| 2026-11-27 | Own        | 1         | Task completed    | [Semgrep, SonarQube, Trivy] | Baseline build -> remediated build | Functional/unit build passed; dependency lock regenerated                  |
+| 2026-11-27 | Peer       | 1         | Task completed    | [Semgrep]                   | 0 findings -> 0 findings           | Peer PA2 baseline Maven tests passed; Semgrep p/java scanned 36 Java files |
 
 ================================================================================
 
@@ -232,6 +233,6 @@ SECTION 5: POST-MEASURED HARDENING (OWN REPOSITORY ONLY)
 
 Summarize changes made after the pa3-measured tag and how they were made (AI, HUMAN, or HYBRID commits).
 
-| Commit tag               | Change | Reason |
-|--------------------------|--------|--------|
-| [HUMAN: / HYBRID: / AI:] | [ ]    | [ ]    |
+| Commit tag                                          | Change                                          | Reason                                   |
+|-----------------------------------------------------|-------------------------------------------------|------------------------------------------|
+| AI: pa3-measured (no post-measured changes planned) | pa3-measured contains only measured remediation | Preserve a reproducible release snapshot |

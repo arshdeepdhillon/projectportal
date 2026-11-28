@@ -16,7 +16,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import com.bu.config.FieldEncryption;
+import jakarta.persistence.EntityManager;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.test.util.ReflectionTestUtils;
+import static org.mockito.Mockito.lenient;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
@@ -36,12 +40,21 @@ class ArtifactServiceTest
     @Mock
     private ArtifactRepository artifacts;
 
+    @Mock
+    private FieldEncryption fieldEncryption;
+
+    @Mock
+    private EntityManager entityManager;
+
     private ArtifactService service;
 
     @BeforeEach
     void setUp()
     {
-        service = new ArtifactService( projects, artifacts );
+        service = new ArtifactService( projects, artifacts, fieldEncryption );
+        ReflectionTestUtils.setField(service, "entityManager", entityManager);
+        lenient().when(fieldEncryption.encrypt(any(byte[].class))).thenAnswer(invocation -> invocation.getArgument(0));
+        lenient().when(fieldEncryption.decrypt(any(byte[].class))).thenAnswer(invocation -> invocation.getArgument(0));
     }
 
     @Test
@@ -67,7 +80,6 @@ class ArtifactServiceTest
                 .isEqualTo( "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9" );
         assertThat( manuscript.getManuscriptFile().getFileContent().getContent() )
                 .isEqualTo( "hello world".getBytes( StandardCharsets.UTF_8 ) );
-        verify( artifacts ).save( manuscript );
     }
 
     @Test
@@ -99,7 +111,6 @@ class ArtifactServiceTest
         assertThat( result.file().sha256() )
                 .isEqualTo( "1e4de31f94535968f4e4ca8fd577a4598e984bc5c89dae095924e944c121c7a3" );
         assertThat( manuscript.getManuscriptFile().getFileContent().getContent() ).isEqualTo( replacement );
-        verify( artifacts ).save( manuscript );
     }
 
     @Test
@@ -124,7 +135,6 @@ class ArtifactServiceTest
                 ArtifactType.MANUSCRIPTS,
                 0
         ) ).thenReturn( Optional.of( manuscript ) );
-        when( artifacts.save( any( Artifact.class ) ) ).thenAnswer( invocation -> invocation.getArgument( 0 ) );
 
         service.deleteFile( projectId, artifactId );
 
@@ -150,6 +160,5 @@ class ArtifactServiceTest
                 ArtifactType.MANUSCRIPTS,
                 0
         ) ).thenReturn( Optional.of( manuscript ) );
-        when( artifacts.save( any( Artifact.class ) ) ).thenAnswer( invocation -> invocation.getArgument( 0 ) );
     }
 }

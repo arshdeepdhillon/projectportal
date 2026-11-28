@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_DB: ${DB_NAME:-projectportal}
       POSTGRES_USER: ${DB_USERNAME:-projectportal}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-projectportal-local}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -24,7 +24,9 @@ services:
       SPRING_PROFILES_ACTIVE: postgres
       SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/${DB_NAME:-projectportal}
       DB_USERNAME: ${DB_USERNAME:-projectportal}
-      DB_PASSWORD: ${DB_PASSWORD:-projectportal-local}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      JWT_JWK_SET_URI: ${JWT_JWK_SET_URI:-http://token-issuer:9000/.well-known/jwks.json}
+      FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:?Set FIELD_ENCRYPTION_KEY in .env}
     depends_on:
       database:
         condition: service_healthy
