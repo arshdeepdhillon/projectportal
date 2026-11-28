@@ -1,8 +1,5 @@
+// --- AI Contribution Weight: [ 100% ] AI Generated / [ 0% ] Human Refactored ---
 package com.bu.service.repositoryindexer.controller;
-
-/*
- * Agent Contribution Weight: [100%] Agent Generated / [0%] Human Refactored
- */
 
 import com.bu.service.repositoryindexer.api.ArtifactApi.ArtifactResponse;
 import com.bu.service.repositoryindexer.api.ArtifactApi.FileMetadataResponse;
@@ -11,6 +8,7 @@ import com.bu.service.repositoryindexer.api.ArtifactApi.ManuscriptRequest;
 import com.bu.service.repositoryindexer.api.ArtifactApi.VideoRequest;
 import com.bu.service.repositoryindexer.entity.ArtifactType;
 import com.bu.service.repositoryindexer.featureservice.ArtifactService;
+import com.bu.service.repositoryindexer.featureservice.ProjectService;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.http.ContentDisposition;
@@ -34,6 +32,14 @@ import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.UUID;
+import jakarta.validation.Valid;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validator;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 
 @RestController
 @RequestMapping("/api/v1/projects/{projectId}/artifacts")
@@ -41,11 +47,15 @@ public class ArtifactController
 {
     private final ArtifactService artifacts;
     private final ObjectMapper objectMapper;
+    private final ProjectService projects;
+    private final Validator validator;
 
-    public ArtifactController( ArtifactService artifacts, ObjectMapper objectMapper )
+    public ArtifactController( ArtifactService artifacts, ObjectMapper objectMapper, ProjectService projects, Validator validator )
     {
         this.artifacts = artifacts;
         this.objectMapper = objectMapper;
+        this.projects = projects;
+        this.validator = validator;
     }
 
     @GetMapping
@@ -66,27 +76,33 @@ public class ArtifactController
     @PostMapping("/repositories")
     public ResponseEntity<ArtifactResponse> createRepository(
             @PathVariable UUID projectId,
-            @RequestBody GitRepositoryRequest request
+            @Valid @RequestBody GitRepositoryRequest request,
+            @AuthenticationPrincipal Jwt jwt
     )
     {
+        projects.authorizeArtifactMutation( projectId, jwt );
         return created( artifacts.createRepository( projectId, request ) );
     }
 
     @PostMapping("/manuscripts")
     public ResponseEntity<ArtifactResponse> createManuscript(
             @PathVariable UUID projectId,
-            @RequestBody ManuscriptRequest request
+            @Valid @RequestBody ManuscriptRequest request,
+            @AuthenticationPrincipal Jwt jwt
     )
     {
+        projects.authorizeArtifactMutation( projectId, jwt );
         return created( artifacts.createManuscript( projectId, request ) );
     }
 
     @PostMapping("/videos")
     public ResponseEntity<ArtifactResponse> createVideo(
             @PathVariable UUID projectId,
-            @RequestBody VideoRequest request
+            @Valid @RequestBody VideoRequest request,
+            @AuthenticationPrincipal Jwt jwt
     )
     {
+        projects.authorizeArtifactMutation( projectId, jwt );
         return created( artifacts.createVideo( projectId, request ) );
     }
 
@@ -105,26 +121,28 @@ public class ArtifactController
             @PathVariable UUID projectId,
             @PathVariable String artifactType,
             @PathVariable UUID artifactId,
-            @RequestBody JsonNode request
+            @RequestBody JsonNode request,
+            @AuthenticationPrincipal Jwt jwt
     ) throws IOException
     {
+        projects.authorizeArtifactMutation( projectId, jwt );
         return switch ( ArtifactType.fromPathToken( artifactType ) )
         {
-            case REPOSITORIES -> artifacts.updateRepository(
-                    projectId,
-                    artifactId,
-                    objectMapper.treeToValue( request, GitRepositoryRequest.class )
-            );
-            case MANUSCRIPTS -> artifacts.updateManuscript(
-                    projectId,
-                    artifactId,
-                    objectMapper.treeToValue( request, ManuscriptRequest.class )
-            );
-            case VIDEOS -> artifacts.updateVideo(
-                    projectId,
-                    artifactId,
-                    objectMapper.treeToValue( request, VideoRequest.class )
-            );
+            case REPOSITORIES -> {
+                GitRepositoryRequest body = objectMapper.treeToValue( request, GitRepositoryRequest.class );
+                validate(body);
+                yield artifacts.updateRepository(projectId, artifactId, body);
+            }
+            case MANUSCRIPTS -> {
+                ManuscriptRequest body = objectMapper.treeToValue( request, ManuscriptRequest.class );
+                validate(body);
+                yield artifacts.updateManuscript(projectId, artifactId, body);
+            }
+            case VIDEOS -> {
+                VideoRequest body = objectMapper.treeToValue( request, VideoRequest.class );
+                validate(body);
+                yield artifacts.updateVideo(projectId, artifactId, body);
+            }
         };
     }
 
@@ -132,9 +150,11 @@ public class ArtifactController
     public ResponseEntity<Void> delete(
             @PathVariable UUID projectId,
             @PathVariable String artifactType,
-            @PathVariable UUID artifactId
+            @PathVariable UUID artifactId,
+            @AuthenticationPrincipal Jwt jwt
     )
     {
+        projects.authorizeArtifactMutation( projectId, jwt );
         artifacts.softDelete( projectId, ArtifactType.fromPathToken( artifactType ), artifactId );
         return ResponseEntity.noContent().build();
     }
@@ -143,9 +163,11 @@ public class ArtifactController
     public ResponseEntity<FileMetadataResponse> uploadManuscriptFile(
             @PathVariable UUID projectId,
             @PathVariable UUID artifactId,
-            @RequestPart("file") MultipartFile file
+            @RequestPart("file") MultipartFile file,
+            @AuthenticationPrincipal Jwt jwt
     ) throws IOException
     {
+        projects.authorizeArtifactMutation( projectId, jwt );
         ArtifactService.FileUploadResult result = artifacts.uploadFile( projectId, artifactId, file );
         if ( result.replacing() )
         {
@@ -158,9 +180,11 @@ public class ArtifactController
     @GetMapping("/manuscripts/{artifactId}/file")
     public ResponseEntity<byte[]> downloadManuscriptFile(
             @PathVariable UUID projectId,
-            @PathVariable UUID artifactId
+            @PathVariable UUID artifactId,
+            @AuthenticationPrincipal Jwt jwt
     )
     {
+        projects.authorizeDownload( projectId, jwt );
         ArtifactService.FileDownload file = artifacts.getFile( projectId, artifactId );
         return ResponseEntity.ok()
                 .contentType( MediaType.parseMediaType( file.mediaType() ) )
@@ -177,16 +201,21 @@ public class ArtifactController
     @DeleteMapping("/manuscripts/{artifactId}/file")
     public ResponseEntity<Void> deleteManuscriptFile(
             @PathVariable UUID projectId,
-            @PathVariable UUID artifactId
+            @PathVariable UUID artifactId,
+            @AuthenticationPrincipal Jwt jwt
     )
     {
+        projects.authorizeArtifactMutation( projectId, jwt );
         artifacts.deleteFile( projectId, artifactId );
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/manuscripts/download")
-    public ResponseEntity<byte[]> downloadManuscriptsZip( @PathVariable UUID projectId ) throws IOException
+    public ResponseEntity<byte[]> downloadManuscriptsZip(
+            @PathVariable UUID projectId,
+            @AuthenticationPrincipal Jwt jwt ) throws IOException
     {
+        projects.authorizeDownload( projectId, jwt );
         return ResponseEntity.ok()
                 .contentType( MediaType.parseMediaType( "application/zip" ) )
                 .header(
@@ -194,6 +223,15 @@ public class ArtifactController
                         ContentDisposition.attachment().filename( "manuscripts.zip" ).build().toString()
                 )
                 .body( artifacts.downloadManuscriptsZip( projectId ) );
+    }
+
+    private void validate( Object value )
+    {
+        java.util.Set<ConstraintViolation<Object>> violations = validator.validate( value );
+        if ( !violations.isEmpty() )
+        {
+            throw new ResponseStatusException( HttpStatus.BAD_REQUEST, "Invalid request payload" );
+        }
     }
 
     private ResponseEntity<ArtifactResponse> created( ArtifactResponse response )

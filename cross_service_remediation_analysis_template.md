@@ -32,7 +32,7 @@ SECTION 1: REPOSITORIES
 | Stack                                    | Java, Spring boot, PostgreSQL                    | Java, Spring boot, PostgreSQL                                     |
 | Starting tag                             | a2-release                                       | project-assignment-2                                              |
 | pa3-measured tag                         | pa3-measured                                     | pa3-measured                                                      |
-| Iterations used (max 2\)                 | 1                                                | 1                                                                 |
+| Iterations used (max 2\)                 | 2                                                | 1                                                                |
 | Builds in Docker at pa3-measured         | Yes                                              | Yes                                                               |
 | Scan tool(s) used                        | Semgrep, SonarQube, Trivy                        | Semgrep                                                           |
 
@@ -46,15 +46,15 @@ List every CWE from your sast-triage-report.md and your 3 STRIDE threats. Add ro
 
 | CWE or threat                                                     | Resolved in             | New issues introduced                                                            | Fix tag      |
 |:------------------------------------------------------------------|:------------------------|:---------------------------------------------------------------------------------|:-------------|
-| CWE-306 / CWE-862: missing authentication and authorization       | Not resolved            | Framework JWT configuration added; row/object authorization is still incomplete  | n/a          |
-| CWE-639: broken object-level authorization                        | Not resolved            | None confirmed; request identity and owner checks remain incomplete              | n/a          |
+| CWE-306 / CWE-862: missing authentication and authorization | Resolved in Iteration 2 | None | pa3-measured |
+| CWE-639: broken object-level authorization | Resolved in Iteration 2 | None | pa3-measured |
 | CWE-400 / CWE-434: resource/upload bounds                         | Resolved in Iteration 1 | None                                                                             | pa3-measured |
 | CWE-770 / CWE-798: resource limits and hardcoded password         | Resolved in Iteration 1 | None                                                                             | pa3-measured |
 | CWE-362 / CWE-841: concurrency/state integrity                    | Resolved in Iteration 1 | None; this fix corrected upload merge behavior                                   | pa3-measured |
 | CWE-22: archive entry path traversal                              | Resolved in Iteration 1 | None                                                                             | pa3-measured |
 | CWE-444 / CWE-367: servlet/container and TOCTOU                   | Resolved in Iteration 1 | None                                                                             | pa3-measured |
-| T1: Spoofing / Information Disclosure, REST controllers           | Not resolved            | None; JWT is enforced, but row-level project membership checks remain incomplete | n/a          |
-| T2: Elevation of Privilege / Tampering, project/artifact services | Not resolved            | None; role and purge policy checks remain incomplete                             | n/a          |
+| T1: Spoofing / Information Disclosure, REST controllers | Resolved in Iteration 2 | None | pa3-measured |
+| T2: Elevation of Privilege / Tampering, project/artifact services | Resolved in Iteration 2 | None | pa3-measured |
 | T3: Tampering / Elevation of Privilege, file and ZIP handling     | Resolved in Iteration 1 | None                                                                             | pa3-measured |
 
 \================================================================================

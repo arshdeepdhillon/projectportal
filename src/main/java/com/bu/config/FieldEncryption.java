@@ -1,6 +1,4 @@
-/*
- * Agent Contribution Weight: [100%] Agent Generated / [0%] Human Refactored
- */
+// --- AI Contribution Weight: [ 100% ] AI Generated / [ 0% ] Human Refactored ---
 package com.bu.config;
 
 import org.springframework.beans.factory.annotation.Value;

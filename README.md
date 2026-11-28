@@ -56,3 +56,21 @@ Commit `gradle.lockfile` to Git. Gradle dependency locking is enabled in `build.
 resolved dependency versions so builds and Trivy dependency scans use a reproducible dependency graph. Regenerate it
 after dependency changes with `.\gradlew.bat dependencies --write-locks` on Windows or
 `./gradlew dependencies --write-locks` on macOS/Linux, then include the updated file in the same commit.
+
+## JWT & Authorization Reference
+
+### Asymmetric JWT signature verification and claim validation
+
+- `src/main/java/com/bu/config/SecurityConfig.java`: JWT decoder, RS256/ES256 allowlist, issuer/audience/expiration
+  validation, and `roles`/`scope` authority mapping.
+- `src/main/resources/application.properties`: JWKS URI, issuer URI, and audience environment bindings.
+- `docker-compose.yml`: `token-issuer` service and `artifact-indexer` JWT environment wiring.
+
+### Row-level authorization checks
+
+- `src/main/java/com/bu/service/repositoryindexer/featureservice/ProjectService.java`: project membership/admin checks
+  for updates, deletes, purge, artifact mutations, and manuscript/ZIP downloads.
+- `src/main/java/com/bu/service/repositoryindexer/controller/ProjectController.java`: project mutation and purge
+  endpoints pass the verified JWT subject and roles into service authorization.
+- `src/main/java/com/bu/service/repositoryindexer/controller/ArtifactController.java`: artifact mutations and
+  manuscript/ZIP downloads enforce project membership or authorized faculty/admin access.

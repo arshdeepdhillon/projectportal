@@ -1,8 +1,5 @@
+// --- AI Contribution Weight: [ 100% ] AI Generated / [ 0% ] Human Refactored ---
 package com.bu.service.repositoryindexer.controller;
-
-/*
- * Agent Contribution Weight: [100%] Agent Generated / [0%] Human Refactored
- */
 
 import com.bu.service.repositoryindexer.api.ProjectApi.ProjectRequest;
 import com.bu.service.repositoryindexer.api.ProjectApi.ProjectResponse;
@@ -20,6 +17,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import jakarta.validation.Valid;
 
 import java.net.URI;
 import java.util.List;
@@ -52,9 +52,11 @@ public class ProjectController
     }
 
     @PostMapping
-    public ResponseEntity<ProjectResponse> create( @RequestBody ProjectRequest request )
+    public ResponseEntity<ProjectResponse> create(
+            @Valid @RequestBody ProjectRequest request,
+            @AuthenticationPrincipal Jwt jwt )
     {
-        ProjectResponse response = projects.create( request );
+        ProjectResponse response = projects.create( request, jwt );
         URI location = ServletUriComponentsBuilder.fromCurrentRequestUri()
                 .path( "/{id}" )
                 .buildAndExpand( response.id() )
@@ -69,21 +71,26 @@ public class ProjectController
     }
 
     @PutMapping("/{projectId}")
-    public ProjectResponse update( @PathVariable UUID projectId, @RequestBody ProjectRequest request )
+    public ProjectResponse update(
+            @PathVariable UUID projectId,
+            @Valid @RequestBody ProjectRequest request,
+            @AuthenticationPrincipal Jwt jwt )
     {
-        return projects.update( projectId, request );
+        return projects.update( projectId, request, jwt );
     }
 
     @DeleteMapping("/{projectId}")
-    public ResponseEntity<Void> delete( @PathVariable UUID projectId )
+    public ResponseEntity<Void> delete(
+            @PathVariable UUID projectId,
+            @AuthenticationPrincipal Jwt jwt )
     {
-        projects.softDelete( projectId );
+        projects.softDelete( projectId, jwt );
         return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/purge")
-    public ResponseEntity<PurgeResponse> purge()
+    public ResponseEntity<PurgeResponse> purge( @AuthenticationPrincipal Jwt jwt )
     {
-        return ResponseEntity.ok( new PurgeResponse( projects.purgeDeleted() ) );
+        return ResponseEntity.ok( new PurgeResponse( projects.purgeDeleted( jwt ) ) );
     }
 }

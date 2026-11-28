@@ -1003,3 +1003,48 @@ sections which are left. Do not remove any sections in those two md files. Peer 
 S:\Arsh\Projects\resource-allocation-helpdesk-hub-pa3-azmeerhussain-peer and it is on pa3-peer branch already. I have
 already added mock-token-issuer; read its readme.md to understand how to use it. Use the commit template to commit the
 changes you see fit.*
+
+### Prompt 13 **PA3 Iteration 2 Security Completion**
+
+*User prompt: # PA3 Iteration 2: CS763 Mock Token Issuer &amp; Security Hardening Completion
+
+We are executing **Iteration 2** of our CS763 Project Assignment 3 (`pa3-measured`) remediation run on this Gradle-based Spring Boot repository (`projectportal`, Domain 1: Project Artifact &amp; Repository Indexer). In Iteration 1, baseline `SecurityConfig` and `TestSecurityConfig` classes were created, but the CS763 Mock Token Issuer (`./mock-token-issuer`) and strict JWT claim/algorithm validations were not fully wired up.
+
+Complete the integration and verify all 5 PA3 minimum security requirements so we can tag `pa3-measured`.
+
+## 1. Inspect Reference &amp; Existing Code
+- Read `./mock-token-issuer/examples/spring-boot/SecurityConfigExample.java` and `./mock-token-issuer/README.md`.
+- Read `spec.md`, `sast-triage-report.md`, `security-analysis.md`, `src/main/java/com/bu/config/SecurityConfig.java`, `src/main/java/com/bu/config/TestSecurityConfig.java`, `src/main/resources/application.properties`, `build.gradle`, and `docker-compose.yml`.
+
+## 2. Configure Properties (`src/main/resources/application.properties`)
+Add the issuer and audience properties right alongside the existing `spring.security.oauth2.resourceserver.jwt.jwk-set-uri` property:
+```properties
+spring.security.oauth2.resourceserver.jwt.issuer-uri=${JWT_ISSUER:http://localhost:9000}
+spring.security.oauth2.resourceserver.jwt.audience=${JWT_AUDIENCE:cs763-api}
+```
+
+## 3. Upgrade `com.bu.config.SecurityConfig` &amp; Enforce PA3 Requirements
+Update `src/main/java/com/bu/config/SecurityConfig.java` based on `./mock-token-issuer/examples/spring-boot/SecurityConfigExample.java` while **preserving** `@Profile("!test")`, `@EnableMethodSecurity`, and existing public/authenticated route matchers (`/actuator/health`, `/api/v1/labs`, `/api/v1/departments`, `/api/v1/courses` permitted; `/api/v1/**` authenticated; `anyRequest().denyAll()`). Leave `TestSecurityConfig.java` untouched so `@Profile("test")` functional tests continue to work:
+- **Stateless Sessions:** Enforce `SessionCreationPolicy.STATELESS`.
+- **Asymmetric Verification &amp; Algorithm Allowlist (Req 1):** Upgrade `JwtDecoder` (`NimbusJwtDecoder`) to strictly allow **only `RS256` and `ES256`** signatures, explicitly rejecting `none`, `HS256`, and any other algorithms.
+- **Claims Validation (Req 2):** Validate `iss` against `\({spring.security.oauth2.resourceserver.jwt.issuer-uri}`, validate `aud` against `\){spring.security.oauth2.resourceserver.jwt.audience}` (supporting both string and array `aud` claims per RFC 7519), and enforce `exp` and `nbf` timestamp checks.
+- **Authority Mapping:** Configure a `JwtAuthenticationConverter` to map the `roles` claim (and/or `scope`) to Spring Security `GrantedAuthority` objects (`ROLE_...`) so `@PreAuthorize` and role-based rules work.
+- **Row-Level Authorization (Req 3):** Inspect our Domain 1 controllers/services (defined in `spec.md`) and enforce deep row-level ownership checks comparing `jwt.getSubject()` against the primary resource's owner on mutating/restricted operations (returning `403 Forbidden` or `404 Not Found` on unauthorized access, matching the `valid_other_user` test case).
+- **Encryption, Input Validation &amp; SAST Triage Check (Reqs 4 &amp; 5):** Verify that the Domain 1 designated sensitive field uses application-layer encryption via `FIELD_ENCRYPTION_KEY` from the environment, all write endpoints enforce input validation (`@Valid`), and all confirmed CWEs in `sast-triage-report.md` are resolved.
+
+## 4. Wire `token-issuer` in `docker-compose.yml`
+- Add a `token-issuer` service building from `./mock-token-issuer` (`Dockerfile`), bound to `127.0.0.1:9000:9000`, with environment variables `ISSUER: http://localhost:9000`, `AUDIENCE: cs763-api`, and `ALG: RS256`, and a persistent named volume `issuer-keys:/app/keys` (declare `issuer-keys:` under top-level `volumes:`).
+- Update the `artifact-indexer` service to include `JWT_ISSUER: \({JWT_ISSUER:-http://localhost:9000}` and `JWT_AUDIENCE: \){JWT_AUDIENCE:-cs763-api}` alongside its existing `JWT_JWK_SET_URI`, and add `token-issuer` to its `depends_on`.
+
+## 5. Verification &amp; Build Checks
+- Run `./gradlew clean build check` (matching our `Dockerfile` build step; if any dependencies in `build.gradle` were modified, regenerate `gradle.lockfile` using `./gradlew dependencies --write-locks`).
+- Add an automated integration test (running **without** `@ActiveProfiles("test")` so the real `SecurityConfig` is active, using a local/mock JWK source or test keys) that validates every token category from `./mock-token-issuer/mock_issuer.py negative`:
+  - **Accept:** `valid`, `valid_aud_array`
+  - **Row-level denial (403/404):** `valid_other_user` accessing `alice`'s resource
+  - **Reject (401/403):** `expired`, `not_yet_valid`, `missing_exp`, `wrong_issuer`, `wrong_audience`, `expired_2min`, `alg_none`, `hs256_key_confusion`, `alg_not_allowed`, `bad_signature`, `tampered_payload`, `unknown_kid`, `jku_injection`, `malformed`.
+
+## 6. CS763 Compliance &amp; Documentation
+- **AI Contribution Headers:** Every newly created or modified source file must start with the exact standardized header used in this repository:
+  `// --- AI Contribution Weight: [ 100% ] AI Generated / [ 0% ] Human Refactored ---`
+- **README Reference:** Update `README.md` with a **JWT &amp; Authorization Reference** section listing the exact file paths and line numbers/ranges for (a) asymmetric JWT signature verification &amp; claim validation, and (b) row-level authorization checks.
+- **Final Summary:** At the end of your run, output a concise summary of all modified files, exact line ranges for the README reference, and test/build outcomes so I can record this Iteration 2 result and tag `pa3-measured`.*
