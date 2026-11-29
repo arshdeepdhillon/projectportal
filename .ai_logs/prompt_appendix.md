@@ -255,3 +255,41 @@ containsers*
 
 *User prompt: what are you doing in the test methods. They don't follow industry standard where each test method focues
 on a single (generally) logic/flow. And unit test methods should focue on specific logic of method.*
+
+---
+
+## PA3 Peer Repository Session
+
+*User prompt: Strictly follow the prompt S:
+\Arsh\Projects\resource-allocation-helpdesk-hub-pa3-azmeerhussain-peer\pa3_prompt_architecture.md. Since we will from A2
+release, the code is in module S:\Arsh\Projects\resource-allocation-helpdesk-hub-pa3-azmeerhussain-peer\PA2*
+
+*Assistant conversation summary:*
+
+- Identified the PA3 domain 2 requirements and peer PA2 baseline.
+- Read the architecture prompt, PA2 security analysis, SAST triage, mock issuer, Maven codebase, controllers, services,
+  DTOs, schema, Docker configuration, and tests.
+- Added Spring Security OAuth2 resource-server configuration for asymmetric JWT verification.
+- Planned RS256/ES256 allowlisting, issuer, audience, expiration, role, subject, row-level authorization, AES-256-GCM
+  license-key protection, input validation, pessimistic locking, generic errors, secret configuration, and non-root
+  Docker runtime.
+
+*User prompt: Additionally, i have added mock-token-issuer in the project which should be incorporated as requested by
+pa3_prompt_architecture.md*
+
+*Assistant conversation summary:*
+
+- Located `PA2/mock-token-issuer/mock_issuer.py`, README, Dockerfile, compose example, and Spring Security example.
+- Added `JWT_JWK_SET_URI` and `JWT_JWKS_URI` environment support.
+- Added the mock issuer as a Compose service using `http://token-issuer:9000/.well-known/jwks.json`.
+- Aligned the issuer/audience defaults with `http://localhost:9000` and `cs763-api`.
+- Retained RS256/ES256 algorithm allowlisting and added required `exp` validation.
+
+*User prompt: Dump the prompts and conversations in S:\Arsh\Projects\projectportal\.ai_logs and S:
+\Arsh\Projects\projectportal\code_AI_history.md*
+
+*Assistant conversation summary:*
+
+- Exported the exact user prompts above into this prompt appendix and the project AI history.
+- Preserved the active-session export as a structured conversation summary without reconstructing unavailable older
+  transcript text.

@@ -2,6 +2,38 @@
  AI Contribution Weight: [ 100% ] AI Generated / [0%] Human Refactored
 ---
 
+## AI AGENT BUILD: PA3 peer repository remediation and conversation export
+
+- Working-tree change: peer repository `S:\Arsh\Projects\resource-allocation-helpdesk-hub-pa3-azmeerhussain-peer\PA2`.
+- Followed `pa3_prompt_architecture.md` for Domain 2: Resource Allocation & Help Desk Hub.
+- Added Spring Security OAuth2 JWT resource-server verification with RS256/ES256 allowlisting,
+  issuer/audience/expiration validation, verified `sub`, and verified `roles`.
+- Added faculty-instructor ticket ownership enforcement and admin-only approval, allocation, asset mutation, and return
+  operations.
+- Added AES-256-GCM encryption support for the license/token sensitive field using `FIELD_ENCRYPTION_KEY`.
+- Added bean/request validation, pessimistic asset row locking, `@Version` concurrency fields, generic
+  authorization/error responses, and secret-only Docker environment values.
+- Integrated the added `PA2/mock-token-issuer` service into peer Compose with JWKS, issuer, audience, and health
+  configuration.
+- Updated the peer README with security traceability and the 401/403/400/404 convention.
+- Verification: Maven compile passed in an isolated Maven Docker container.
+- PA2 tests remain to be updated to supply valid JWT Authorization headers; the stale unauthenticated suite is
+  incompatible with the newly enforced 401 boundary.
+
+### Exact user prompts
+
+1.
+
+`Strictly follow the prompt S:\Arsh\Projects\resource-allocation-helpdesk-hub-pa3-azmeerhussain-peer\pa3_prompt_architecture.md. Since we will from A2 release, the code is in module S:\Arsh\Projects\resource-allocation-helpdesk-hub-pa3-azmeerhussain-peer\PA2`
+
+2.
+
+`Additionally, i have added mock-token-issuer in the project which should be incorporated as requested by pa3_prompt_architecture.md`
+
+3.
+
+`Dump the prompts and conversations in S:\Arsh\Projects\projectportal\.ai_logs and S:\Arsh\Projects\projectportal\code_AI_history.md`
+
 ## AI AGENT BUILD: SonarQube Cloud Scan
 
 - Working-tree change (uncommitted).
