@@ -1,0 +1,280 @@
+2026-11-28T22:34:46.5783049Z Current runner version: '2.338.2'
+2026-11-28T22:34:46.5808949Z ##[group]Runner Image Provisioner
+2026-11-28T22:34:46.5809750Z Hosted Compute Agent
+2026-11-28T22:34:46.5810250Z Version: 20261111.635
+2026-11-28T22:34:46.5810855Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T22:34:46.5811497Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T22:34:46.5812097Z Worker ID: {071b000c-a114-43de-aea5-3cf08cd2d3ff}
+2026-11-28T22:34:46.5812698Z Region: westus2
+2026-11-28T22:34:46.5813168Z Cloud: Azure
+2026-11-28T22:34:46.5813658Z ##[endgroup]
+2026-11-28T22:34:46.5814842Z ##[group]Operating System
+2026-11-28T22:34:46.5815394Z Ubuntu
+2026-11-28T22:34:46.5815857Z 26.04.1
+2026-11-28T22:34:46.5816303Z LTS
+2026-11-28T22:34:46.5816959Z ##[endgroup]
+2026-11-28T22:34:46.5817464Z ##[group]Runner Image
+2026-11-28T22:34:46.5818040Z Image: ubuntu-26.04
+2026-11-28T22:34:46.5818527Z Version: 20261122.9.1
+2026-11-28T22:34:46.5819670Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-28T22:34:46.5820956Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-28T22:34:46.5821764Z ##[endgroup]
+2026-11-28T22:34:46.5822713Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T22:34:46.5824550Z Contents: read
+2026-11-28T22:34:46.5825094Z Metadata: read
+2026-11-28T22:34:46.5825559Z ##[endgroup]
+2026-11-28T22:34:46.5828067Z Secret source: Actions
+2026-11-28T22:34:46.5828845Z Cache mode: write
+2026-11-28T22:34:46.5829503Z Prepare workflow directory
+2026-11-28T22:34:46.6123253Z Prepare all required actions
+2026-11-28T22:34:46.6173930Z Getting action download info
+2026-11-28T22:34:46.9287946Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-11-28T22:34:47.0359201Z Download action repository 'actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165' (SHA:dded0888837ed1f317902acf8a20df0ad188d165)
+2026-11-28T22:34:47.4171256Z Uses: arshdeepdhillon/projectportal/.github/workflows/job-sonarqube.yml@refs/heads/master (e3bbb0d82a22a8b4bab5a1ea0618663efd56c9ca)
+2026-11-28T22:34:47.4175242Z Complete job name: call-sonarqube / SonarQube Cloud Scan
+2026-11-28T22:34:47.4932734Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-11-28T22:34:47.4933572Z with:
+2026-11-28T22:34:47.4933921Z   fetch-depth: 0
+2026-11-28T22:34:47.4934325Z   repository: arshdeepdhillon/projectportal
+2026-11-28T22:34:47.4937879Z   token: ***
+2026-11-28T22:34:47.4938249Z   ssh-strict: true
+2026-11-28T22:34:47.4938615Z   ssh-user: git
+2026-11-28T22:34:47.4938978Z   persist-credentials: true
+2026-11-28T22:34:47.4939386Z   clean: true
+2026-11-28T22:34:47.4939750Z   sparse-checkout-cone-mode: true
+2026-11-28T22:34:47.4940177Z   fetch-tags: false
+2026-11-28T22:34:47.4940542Z   show-progress: true
+2026-11-28T22:34:47.4940905Z   lfs: false
+2026-11-28T22:34:47.4941246Z   submodules: false
+2026-11-28T22:34:47.4941651Z   set-safe-directory: true
+2026-11-28T22:34:47.4942101Z   allow-unsafe-pr-checkout: false
+2026-11-28T22:34:47.4942681Z ##[endgroup]
+2026-11-28T22:34:47.7573192Z Syncing repository: arshdeepdhillon/projectportal
+2026-11-28T22:34:47.7575580Z ##[group]Getting Git version info
+2026-11-28T22:34:47.7576487Z Working directory is '/home/runner/work/projectportal/projectportal'
+2026-11-28T22:34:47.7577909Z [command]/usr/bin/git version
+2026-11-28T22:34:47.7601026Z git version 2.56.1
+2026-11-28T22:34:47.7620307Z ##[endgroup]
+2026-11-28T22:34:47.7634600Z Temporarily overriding HOME='/home/runner/work/_temp/b5530010-6ece-4429-a2a1-6181660f0267' before making global git config changes
+2026-11-28T22:34:47.7636315Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T22:34:47.7640083Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/projectportal/projectportal
+2026-11-28T22:34:47.7708965Z Deleting the contents of '/home/runner/work/projectportal/projectportal'
+2026-11-28T22:34:47.7712327Z ##[group]Determining repository object format
+2026-11-28T22:34:47.7714670Z ##[endgroup]
+2026-11-28T22:34:47.7720211Z ##[group]Initializing the repository
+2026-11-28T22:34:47.7728415Z [command]/usr/bin/git init /home/runner/work/projectportal/projectportal
+2026-11-28T22:34:47.7839230Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T22:34:47.7840669Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-28T22:34:47.7841858Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-28T22:34:47.7843041Z hint: call:
+2026-11-28T22:34:47.7843680Z hint:
+2026-11-28T22:34:47.7844481Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T22:34:47.7845270Z hint:
+2026-11-28T22:34:47.7845995Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T22:34:47.7847652Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T22:34:47.7848724Z hint:
+2026-11-28T22:34:47.7849283Z hint: 	git branch -m <name>
+2026-11-28T22:34:47.7849881Z hint:
+2026-11-28T22:34:47.7850661Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-28T22:34:47.7863276Z Initialized empty Git repository in /home/runner/work/projectportal/projectportal/.git/
+2026-11-28T22:34:47.7876903Z [command]/usr/bin/git remote add origin https://github.com/arshdeepdhillon/projectportal
+2026-11-28T22:34:47.8742533Z ##[endgroup]
+2026-11-28T22:34:47.8743545Z ##[group]Disabling automatic garbage collection
+2026-11-28T22:34:47.8746565Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-28T22:34:47.8782686Z ##[endgroup]
+2026-11-28T22:34:47.8783787Z ##[group]Setting up auth
+2026-11-28T22:34:47.8784606Z Removing SSH command configuration
+2026-11-28T22:34:47.8790208Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T22:34:47.8823952Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T22:34:47.9222745Z Removing HTTP extra header
+2026-11-28T22:34:47.9229977Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T22:34:47.9262953Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T22:34:47.9506639Z Removing includeIf entries pointing to credentials config files
+2026-11-28T22:34:47.9512990Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T22:34:47.9549777Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T22:34:47.9819816Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T22:34:47.9860700Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/projectportal/projectportal/.git.path /home/runner/work/_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config
+2026-11-28T22:34:47.9895392Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/projectportal/projectportal/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config
+2026-11-28T22:34:47.9993254Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config
+2026-11-28T22:34:48.0035500Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config
+2026-11-28T22:34:48.0067990Z ##[endgroup]
+2026-11-28T22:34:48.0069207Z ##[group]Fetching the repository
+2026-11-28T22:34:48.0077095Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-11-28T22:34:48.6493874Z From https://github.com/arshdeepdhillon/projectportal
+2026-11-28T22:34:48.6495177Z  * [new branch]      a1           -> origin/a1
+2026-11-28T22:34:48.6496110Z  * [new branch]      a2           -> origin/a2
+2026-11-28T22:34:48.6497187Z  * [new branch]      a3           -> origin/a3
+2026-11-28T22:34:48.6498123Z  * [new branch]      master       -> origin/master
+2026-11-28T22:34:48.6499019Z  * [new tag]         a1-release   -> a1-release
+2026-11-28T22:34:48.6499952Z  * [new tag]         a2-release   -> a2-release
+2026-11-28T22:34:48.6500866Z  * [new tag]         pa3-measured -> pa3-measured
+2026-11-28T22:34:48.6512480Z [command]/usr/bin/git branch --list --remote origin/master
+2026-11-28T22:34:48.6539992Z   origin/master
+2026-11-28T22:34:48.6548131Z [command]/usr/bin/git rev-parse refs/remotes/origin/master
+2026-11-28T22:34:48.6571173Z e3bbb0d82a22a8b4bab5a1ea0618663efd56c9ca
+2026-11-28T22:34:48.6575814Z ##[endgroup]
+2026-11-28T22:34:48.6577955Z ##[group]Determining the checkout info
+2026-11-28T22:34:48.6580204Z ##[endgroup]
+2026-11-28T22:34:48.6581248Z [command]/usr/bin/git sparse-checkout disable
+2026-11-28T22:34:48.6633640Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-28T22:34:48.6667490Z ##[group]Checking out the ref
+2026-11-28T22:34:48.6669535Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+2026-11-28T22:34:48.6805377Z Reset branch 'master'
+2026-11-28T22:34:48.6808897Z branch 'master' set up to track 'origin/master'.
+2026-11-28T22:34:48.6862586Z ##[endgroup]
+2026-11-28T22:34:48.6866054Z [command]/usr/bin/git log -1 --format=%H
+2026-11-28T22:34:48.6893156Z e3bbb0d82a22a8b4bab5a1ea0618663efd56c9ca
+2026-11-28T22:34:48.7403380Z ##[group]Run actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
+2026-11-28T22:34:48.7405244Z with:
+2026-11-28T22:34:48.7406260Z   distribution: zulu
+2026-11-28T22:34:48.7407608Z   java-version: 17
+2026-11-28T22:34:48.7408660Z   java-package: jdk
+2026-11-28T22:34:48.7409737Z   check-latest: false
+2026-11-28T22:34:48.7410835Z   server-id: github
+2026-11-28T22:34:48.7411911Z   server-username: GITHUB_ACTOR
+2026-11-28T22:34:48.7413159Z   server-password: GITHUB_TOKEN
+2026-11-28T22:34:48.7414564Z   overwrite-settings: true
+2026-11-28T22:34:48.7415723Z   job-status: success
+2026-11-28T22:34:48.7427273Z   token: ***
+2026-11-28T22:34:48.7428276Z ##[endgroup]
+2026-11-28T22:34:48.8876906Z ##[group]Installed distributions
+2026-11-28T22:34:48.8894386Z Trying to resolve the latest version from remote
+2026-11-28T22:34:48.9036014Z (node:2189) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-28T22:34:48.9039528Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-28T22:34:48.9897234Z Resolved latest version as 17.0.21+2
+2026-11-28T22:34:48.9912449Z Trying to download...
+2026-11-28T22:34:48.9913220Z Downloading Java 17.0.21+2 (Zulu) from https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jdk17.0.21.1-linux_x64.tar.gz ...
+2026-11-28T22:34:51.3058639Z Extracting Java archive...
+2026-11-28T22:34:51.3177856Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/42c10f41-12cc-4645-9b7f-b8b4295134f5 -f /home/runner/work/_temp/c09ecc3c-3758-41d9-b683-59729fa95f82
+2026-11-28T22:34:55.3570709Z Java 17.0.21+2 was downloaded
+2026-11-28T22:34:55.3571247Z Setting Java 17.0.21+2 as the default
+2026-11-28T22:34:55.3579008Z Creating toolchains.xml for JDK version 17 from zulu
+2026-11-28T22:34:55.3639915Z Writing to /home/runner/.m2/toolchains.xml
+2026-11-28T22:34:55.3640426Z
+2026-11-28T22:34:55.3640741Z Java configuration:
+2026-11-28T22:34:55.3641069Z   Distribution: zulu
+2026-11-28T22:34:55.3641453Z   Version: 17.0.21+2
+2026-11-28T22:34:55.3647313Z   Path: /opt/hostedtoolcache/Java_Zulu_jdk/17.0.21-2/x64
+2026-11-28T22:34:55.3648232Z
+2026-11-28T22:34:55.3648909Z ##[endgroup]
+2026-11-28T22:34:55.3663853Z Creating settings.xml with server-id: github
+2026-11-28T22:34:55.3664258Z Writing to /home/runner/.m2/settings.xml
+2026-11-28T22:34:55.3850463Z ##[group]Run ./gradlew build --no-daemon
+2026-11-28T22:34:55.3850846Z [36;1m./gradlew build --no-daemon[0m
+2026-11-28T22:34:55.3886707Z shell: /usr/bin/bash -e {0}
+2026-11-28T22:34:55.3887215Z env:
+2026-11-28T22:34:55.3887465Z   JAVA_HOME: /opt/hostedtoolcache/Java_Zulu_jdk/17.0.21-2/x64
+2026-11-28T22:34:55.3887822Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Zulu_jdk/17.0.21-2/x64
+2026-11-28T22:34:55.3888114Z ##[endgroup]
+2026-11-28T22:34:55.4818968Z Downloading https://services.gradle.org/distributions/gradle-9.6.0-bin.zip
+2026-11-28T22:34:56.9282392Z .............10%.............20%..............30%.............40%..............50%.............60%.............70%..............80%.............90%..............100%
+2026-11-28T22:34:57.9358716Z
+2026-11-28T22:34:57.9359697Z Welcome to Gradle 9.6.0!
+2026-11-28T22:34:57.9360481Z
+2026-11-28T22:34:57.9360927Z Here are the highlights of this release:
+2026-11-28T22:34:57.9361659Z  - Improved Configuration Cache hit rates
+2026-11-28T22:34:57.9362586Z  - Additional CLI rendering options
+2026-11-28T22:34:57.9365001Z  - Important project hierarchy lookup deprecations
+2026-11-28T22:34:57.9365311Z
+2026-11-28T22:34:57.9366182Z For more details see https://docs.gradle.org/9.6.0/release-notes.html
+2026-11-28T22:34:57.9366876Z
+2026-11-28T22:34:58.0373830Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-11-28T22:34:58.8353925Z Daemon will be stopped at the end of the build
+2026-11-28T22:35:28.1388226Z > Task :compileJava
+2026-11-28T22:35:28.1407740Z > Task :processResources
+2026-11-28T22:35:28.1408450Z > Task :classes
+2026-11-28T22:35:28.1438042Z > Task :resolveMainClassName
+2026-11-28T22:35:30.2353817Z > Task :bootJar
+2026-11-28T22:35:30.2356514Z > Task :jar
+2026-11-28T22:35:30.2383471Z > Task :assemble
+2026-11-28T22:35:33.0352682Z > Task :compileFunctionalTestJava
+2026-11-28T22:35:33.0353456Z > Task :processFunctionalTestResources
+2026-11-28T22:35:33.0356285Z > Task :functionalTestClasses
+2026-11-28T22:35:39.0358407Z OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-28T22:35:41.1361743Z 2026-11-28T22:35:41.038Z  INFO 2490 --- [project-portal] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-28T22:35:41.1378103Z 2026-11-28T22:35:41.042Z  INFO 2490 --- [project-portal] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-28T22:35:41.1389389Z 2026-11-28T22:35:41.046Z  INFO 2490 --- [project-portal] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-28T22:35:41.2358585Z > Task :functionaltest
+2026-11-28T22:35:41.8352727Z > Task :compileTestJava
+2026-11-28T22:35:41.8353589Z > Task :processTestResources NO-SOURCE
+2026-11-28T22:35:41.8356299Z > Task :testClasses
+2026-11-28T22:35:47.5363874Z OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-28T22:35:48.9378528Z 2026-11-28T22:35:48.930Z  INFO 2560 --- [project-portal] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-28T22:35:49.0352927Z 2026-11-28T22:35:48.942Z  INFO 2560 --- [project-portal] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-28T22:35:49.0354194Z 2026-11-28T22:35:48.945Z  INFO 2560 --- [project-portal] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-28T22:35:49.2353776Z > Task :test
+2026-11-28T22:35:49.2354575Z > Task :check
+2026-11-28T22:35:49.2355081Z > Task :build
+2026-11-28T22:35:49.3065648Z
+2026-11-28T22:35:49.3108016Z BUILD SUCCESSFUL in 53s
+2026-11-28T22:35:49.3127242Z 10 actionable tasks: 10 executed
+2026-11-28T22:35:49.3127902Z Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html
+2026-11-28T22:35:49.4333926Z ##[group]Run ./gradlew sonar --no-daemon
+2026-11-28T22:35:49.4334223Z [36;1m./gradlew sonar --no-daemon[0m
+2026-11-28T22:35:49.4366940Z shell: /usr/bin/bash -e {0}
+2026-11-28T22:35:49.4367176Z env:
+2026-11-28T22:35:49.4367406Z   JAVA_HOME: /opt/hostedtoolcache/Java_Zulu_jdk/17.0.21-2/x64
+2026-11-28T22:35:49.4367756Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Zulu_jdk/17.0.21-2/x64
+2026-11-28T22:35:49.4368306Z   SONAR_TOKEN: ***
+2026-11-28T22:35:49.4368486Z ##[endgroup]
+2026-11-28T22:35:50.0447419Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-11-28T22:35:50.8438332Z Daemon will be stopped at the end of the build
+2026-11-28T22:35:56.2447665Z > Task :sonarResolver
+2026-11-28T22:36:14.2459272Z Use of preview features have been detected during analysis. Enable DEBUG mode to see them.
+2026-11-28T22:36:26.2434341Z > Task :sonar
+2026-11-28T22:36:30.3433354Z
+2026-11-28T22:36:30.3435102Z QUALITY GATE STATUS: FAILED - View details on https://sonarcloud.io/dashboard?id=arshdeepdhillon_projectportal&branch=master
+2026-11-28T22:36:30.4441828Z
+2026-11-28T22:36:30.4446048Z
+2026-11-28T22:36:30.4452043Z FAILURE: Build failed with an exception.
+2026-11-28T22:36:30.4452495Z > Task :sonar FAILED
+2026-11-28T22:36:30.4453232Z
+2026-11-28T22:36:30.4453381Z 2 actionable tasks: 2 executed
+2026-11-28T22:36:30.4454141Z * What went wrong:
+2026-11-28T22:36:30.4454793Z Execution failed for task ':sonar' (registered by plugin 'org.sonarqube').
+2026-11-28T22:36:30.4455662Z > The analysis has failed! See the logs for more details.
+2026-11-28T22:36:30.4456181Z
+2026-11-28T22:36:30.4456484Z * Try:
+2026-11-28T22:36:30.4457287Z > Run with --stacktrace option to get the stack trace.
+2026-11-28T22:36:30.4457915Z > Run with --info or --debug option to get more log output.
+2026-11-28T22:36:30.4458788Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-11-28T22:36:30.4459579Z > Get more help at https://help.gradle.org.
+2026-11-28T22:36:30.4460030Z
+2026-11-28T22:36:30.4460362Z BUILD FAILED in 40s
+2026-11-28T22:36:30.8625164Z ##[error]Process completed with exit code 1.
+2026-11-28T22:36:30.8750574Z Post job cleanup.
+2026-11-28T22:36:31.0011318Z (node:3112) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-28T22:36:31.0011964Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-28T22:36:31.0311926Z Post job cleanup.
+2026-11-28T22:36:31.1132390Z [command]/usr/bin/git version
+2026-11-28T22:36:31.1175845Z git version 2.56.1
+2026-11-28T22:36:31.1212673Z Temporarily overriding HOME='/home/runner/work/_temp/57d239a8-7eb6-4e1e-8a10-3c77dc256e58' before making global git config changes
+2026-11-28T22:36:31.1213865Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T22:36:31.1225333Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/projectportal/projectportal
+2026-11-28T22:36:31.1320609Z Removing SSH command configuration
+2026-11-28T22:36:31.1335121Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T22:36:31.1385238Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T22:36:31.1846437Z Removing HTTP extra header
+2026-11-28T22:36:31.1858059Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T22:36:31.1920403Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T22:36:31.2255225Z Removing includeIf entries pointing to credentials config files
+2026-11-28T22:36:31.2263220Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T22:36:31.2294306Z includeif.gitdir:/home/runner/work/projectportal/projectportal/.git.path
+2026-11-28T22:36:31.2294843Z includeif.gitdir:/home/runner/work/projectportal/projectportal/.git/worktrees/*.path
+2026-11-28T22:36:31.2295248Z includeif.gitdir:/github/workspace/.git.path
+2026-11-28T22:36:31.2295552Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-28T22:36:31.2304242Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/projectportal/projectportal/.git.path
+2026-11-28T22:36:31.2330039Z /home/runner/work/_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config
+2026-11-28T22:36:31.2341338Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/projectportal/projectportal/.git.path /home/runner/work/_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config
+2026-11-28T22:36:31.2378168Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/projectportal/projectportal/.git/worktrees/*.path
+2026-11-28T22:36:31.2402152Z /home/runner/work/_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config
+2026-11-28T22:36:31.2411568Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/projectportal/projectportal/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config
+2026-11-28T22:36:31.2446515Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-28T22:36:31.2469821Z /github/runner_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config
+2026-11-28T22:36:31.2479252Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config
+2026-11-28T22:36:31.2514334Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-28T22:36:31.2538120Z /github/runner_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config
+2026-11-28T22:36:31.2545096Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config
+2026-11-28T22:36:31.2579767Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T22:36:31.2843544Z Removing credentials config '/home/runner/work/_temp/git-credentials-8676ebf9-5262-4b3b-874d-46ad9f11c822.config'
+2026-11-28T22:36:31.3015105Z Cleaning up orphan processes
