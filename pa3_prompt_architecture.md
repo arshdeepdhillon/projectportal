@@ -207,10 +207,10 @@ SERVICE CONTEXT (PEER REPOSITORY — DOMAIN 2):
 
 Iteration 2 may add only the scan output from iteration 1. State what was added.
 
-| Repository | Scan output added (tool, file or excerpt location) |
-|------------|----------------------------------------------------|
+| Repository | Scan output added (tool, file or excerpt location)                                                 |
+|------------|----------------------------------------------------------------------------------------------------|
 | Own        | Iteration 2 added `SecurityIntegrationTest` covering mock-issuer valid and negative JWT categories |
-| Peer       | Semgrep p/java baseline; 0 Java findings           |
+| Peer       | Semgrep p/java baseline; 0 Java findings                                                           |
 
 ================================================================================
 
@@ -220,11 +220,11 @@ SECTION 4: MEASURED RUN LOG
 
 One row per iteration per repository.
 
-| Date       | Repository | Iteration | Agent stop reason | Scan tool(s)                | Findings before / after            | Notes                                                                      |
-|------------|------------|-----------|-------------------|-----------------------------|------------------------------------|----------------------------------------------------------------------------|
-| 2026-11-27 | Own        | 1         | Task completed    | [Semgrep, SonarQube, Trivy] | Baseline build -> remediated build | Functional/unit build passed; dependency lock regenerated                  |
-| 2026-11-28   | Own        | 2         | Task completed    | [Semgrep, mock issuer negative tokens] | Security test suite passed | Real SecurityConfig JWT, claim, algorithm, and row-level integration completed |
-| 2026-11-27 | Peer       | 1         | Task completed    | [Semgrep]                   | 0 findings -> 0 findings           | Peer PA2 baseline Maven tests passed; Semgrep p/java scanned 36 Java files |
+| Date       | Repository | Iteration | Agent stop reason | Scan tool(s)                           | Findings before / after            | Notes                                                                          |
+|------------|------------|-----------|-------------------|----------------------------------------|------------------------------------|--------------------------------------------------------------------------------|
+| 2026-11-27 | Own        | 1         | Task completed    | [Semgrep, SonarQube, Trivy]            | Baseline build -> remediated build | Functional/unit build passed; dependency lock regenerated                      |
+| 2026-11-28 | Own        | 2         | Task completed    | [Semgrep, mock issuer negative tokens] | Security test suite passed         | Real SecurityConfig JWT, claim, algorithm, and row-level integration completed |
+| 2026-11-27 | Peer       | 1         | Task completed    | [Semgrep]                              | 0 findings -> 0 findings           | Peer PA2 baseline Maven tests passed; Semgrep p/java scanned 36 Java files     |
 
 ================================================================================
 
