@@ -29,6 +29,11 @@ AES-256-GCM sensitive-field encryption, input validation, concurrency controls, 
 Primary architecture is same as A2. One main thing which changed in A3 is that requests which modify data are now
 verified using the `Jwt` before they are allowed to modify the data.
 
+The AI agent missed moving the codebase into "secure-codebase/" directory after making it secure. When i requested for
+the move, there were no more credits for the task, so i left it as it. Additionally, the agent in iteration 1 did not
+utilize mock issuer. Because i don't have credits available, I'm unable to address those changes. See image
+task_dropped.png ![task_dropped.png](files/task_dropped.png).
+
 ### 2.2 Defensive Edge-Case Evaluation (Line-by-Line Code Review)
 
 *Perform a line-by-line human audit of the generated source code. Identify where the AI tool completely failed to
