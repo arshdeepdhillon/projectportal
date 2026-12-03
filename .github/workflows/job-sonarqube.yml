@@ -28,11 +28,13 @@ jobs:
           java-version: '17'
 
       - name: Build
-        run: ./gradlew build --no-daemon
+        working-directory: a3/secure-codebase
+        run: chmod +x ./gradlew && ./gradlew build --no-daemon
 
       - name: SonarQube Cloud Analysis
         id: sonar
         continue-on-error: true
+        working-directory: a3/secure-codebase
         run: ./gradlew sonar --no-daemon
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -40,8 +42,9 @@ jobs:
       - name: Publish SonarCloud analysis summary
         if: ${{ steps.sonar.outcome == 'success' }}
         shell: bash
+        working-directory: a3/secure-codebase
         run: |
-          project_key="$(sed -n 's/^sonar.projectKey=//p' sonar-project.properties)"
+          project_key="$(sed -n 's/^sonar.projectKey=//p' sonar-project.properties | tr -d '\r')"
           if [[ -z "$project_key" ]]; then
             echo "::error::sonar.projectKey is missing from sonar-project.properties"
             exit 1

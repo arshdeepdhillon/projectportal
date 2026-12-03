@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="ProjectPortal (dev, H2)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <option name="ACTIVE_PROFILES" value="dev" />
+    <option name="MAIN_CLASS_NAME" value="com.bu.Application" />
+    <module name="project-portal.main" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.bu.Application" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

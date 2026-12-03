@@ -42,3 +42,9 @@ bin/
 ### Mac OS ###
 .DS_Store
 /.idea/
+
+### Secrets ###
+.env
+**/.env
+!.env.example
+!**/.env.example
